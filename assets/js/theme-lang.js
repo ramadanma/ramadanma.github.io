@@ -14,6 +14,8 @@
       document.documentElement.classList.remove('light-theme');
     }
     localStorage.setItem('mm-theme', theme);
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', theme === 'light' ? '#fafafa' : '#252a34');
   }
 
   function applyLang(lang) {

@@ -1,10 +1,20 @@
+<!-- Favicons -->
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicons/favicon.svg' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/img/favicons/apple-touch-icon.svg' | relative_url }}">
+<link rel="manifest" href="{{ '/assets/img/favicons/site.webmanifest' | relative_url }}">
+<meta name="theme-color" content="#252a34" id="meta-theme-color">
+
+<!-- Anti-flash: runs synchronously before first paint -->
 <script>
-/* Anti-flash: runs synchronously before first paint */
 (function () {
   var t = localStorage.getItem('mm-theme');
   var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
   var theme = t ? t : (preferLight ? 'light' : 'dark');
-  if (theme === 'light') document.documentElement.classList.add('light-theme');
+  if (theme === 'light') {
+    document.documentElement.classList.add('light-theme');
+    var m = document.getElementById('meta-theme-color');
+    if (m) m.setAttribute('content', '#fafafa');
+  }
 
   var l = localStorage.getItem('mm-lang');
   var sys = ((navigator.language || navigator.userLanguage) || 'zh').toLowerCase();
