@@ -1,0 +1,50 @@
+# 双语词典 — 用于保证博客中英文术语一致性
+# 格式: key: { zh: "中文", en: "English" }
+
+tech:
+  object_detection:    { zh: "目标检测",       en: "Object Detection" }
+  pose_estimation:     { zh: "姿态估计",       en: "Pose Estimation" }
+  obb_detection:       { zh: "旋转框检测",      en: "Oriented Bounding Box (OBB) Detection" }
+  data_annotation:     { zh: "数据标注",       en: "Data Annotation" }
+  inference:           { zh: "推理",           en: "Inference" }
+  realtime_inference:  { zh: "实时推理",       en: "Real-time Inference" }
+  model_finetuning:    { zh: "模型微调",       en: "Model Fine-tuning" }
+  detection_accuracy:  { zh: "检测精度",       en: "Detection Accuracy" }
+  face_recognition:    { zh: "人脸识别",       en: "Face Recognition" }
+  knowledge_base:      { zh: "知识库",         en: "Knowledge Base" }
+  vector_retrieval:    { zh: "向量检索",       en: "Vector Retrieval" }
+  agent:               { zh: "智能体",         en: "AI Agent" }
+  workflow:            { zh: "工作流",         en: "Workflow" }
+  node:                { zh: "节点",           en: "Node" }
+  keypoint:            { zh: "关键点",         en: "Keypoint" }
+  state_machine:       { zh: "状态机",         en: "State Machine" }
+  video_stream:        { zh: "视频流",         en: "Video Stream" }
+  negative_sample:     { zh: "负样本",         en: "Negative Sample" }
+  rag:                 { zh: "检索增强生成",    en: "Retrieval-Augmented Generation (RAG)" }
+  function_call:       { zh: "函数调用",       en: "Function Call" }
+  private_deployment:  { zh: "私有化部署",     en: "Private Deployment" }
+
+product:
+  app_development:     { zh: "应用开发",       en: "Application Development" }
+  key_features:        { zh: "主要功能",       en: "Key Features" }
+  tech_stack:          { zh: "技术栈",         en: "Tech Stack" }
+  use_cases:           { zh: "使用场景",       en: "Use Cases" }
+  background:          { zh: "项目背景",       en: "Background" }
+  how_it_works:        { zh: "工作原理",       en: "How It Works" }
+  multi_session:       { zh: "多会话管理",     en: "Multi-session Management" }
+  native_experience:   { zh: "原生体验",       en: "Native Experience" }
+  compliance:          { zh: "合规检测",       en: "Compliance Detection" }
+  report:              { zh: "报告",           en: "Report" }
+  notification:        { zh: "通知",           en: "Notification" }
+  configuration:       { zh: "配置",           en: "Configuration" }
+  download:            { zh: "下载",           en: "Download" }
+  open_source:         { zh: "开源",           en: "Open Source" }
+  self_hosted:         { zh: "自托管",         en: "Self-hosted" }
+
+ui:
+  dark_mode:           { zh: "深色模式",       en: "Dark Mode" }
+  light_mode:          { zh: "浅色模式",       en: "Light Mode" }
+  live_video:          { zh: "实时视频",       en: "Live Video" }
+  rule_engine:         { zh: "规则引擎",       en: "Rule Engine" }
+  email_trigger:       { zh: "邮件触发",       en: "Email Trigger" }
+  agent_group:         { zh: "智能体群组",     en: "Agent Group" }
