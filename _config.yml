@@ -1,0 +1,95 @@
+# Minimal Mistakes Configuration
+remote_theme: "mmistakes/minimal-mistakes"
+minimal_mistakes_skin: "dark"
+
+locale: "zh-CN"
+title: "Ramadan Ma"
+title_separator: "|"
+subtitle: "Computer Application Engineer"
+name: "Ramadan Ma"
+description: "专注于智能视觉系统全流程开发，涵盖 YOLO 模型训练、数据标注与生产应用集成。"
+url: "https://ramadanma.github.io"
+baseurl: ""
+repository: "ramadanma/ramadanma.github.io"
+
+# 作者信息（左侧边栏）
+author:
+  name: "Ramadan Ma"
+  avatar: "/assets/img/avatar.jpg"
+  bio: "Computer Application Engineer<br>智能视觉系统开发者"
+  location: "China"
+  email: "yijium9@outlook.com"
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/ramadanma"
+    - label: "RanTerm on App Store"
+      icon: "fab fa-fw fa-apple"
+      url: "https://apps.apple.com/us/app/ranterm/id6777069968?mt=12"
+
+# 页脚链接
+footer:
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/ramadanma"
+    - label: "Email"
+      icon: "fas fa-fw fa-envelope"
+      url: "mailto:yijium9@outlook.com"
+
+# 文件包含 / 排除
+include:
+  - _pages
+
+exclude:
+  - "*.gem"
+  - "*.gemspec"
+  - Gemfile.lock
+  - vendor
+  - .github
+
+# Markdown 渲染
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  entity_output: as_char
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+
+# 输出设置
+permalink: /:year/:month/:day/:title/
+paginate: 5
+paginate_path: /page:num/
+timezone: Asia/Shanghai
+
+# 插件（GitHub Pages 白名单）
+plugins:
+  - jekyll-remote-theme
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-include-cache
+
+# 默认 front matter
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      toc: true
+      toc_sticky: true
+      comments: false
+      share: false
+      related: true
+  - scope:
+      path: "_pages"
+      type: pages
+    values:
+      layout: single
+      author_profile: true
