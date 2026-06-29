@@ -7,7 +7,7 @@ title: "Ramadan Ma"
 title_separator: "|"
 subtitle: "Computer Application Engineer"
 name: "Ramadan Ma"
-description: "专注于智能视觉系统全流程开发，涵盖 YOLO 模型训练、数据标注与生产应用集成。"
+description: "专注于 AI 视觉应用与智能体系统的全链路开发，涵盖 YOLO 模型训练、RAG 知识库、智能体节点开发与生产部署。"
 url: "https://ramadanma.github.io"
 baseurl: ""
 repository: "ramadanma/ramadanma.github.io"
@@ -16,7 +16,7 @@ repository: "ramadanma/ramadanma.github.io"
 author:
   name: "Ramadan Ma"
   avatar: "/assets/img/avatar.jpg"
-  bio: "Computer Application Engineer<br>智能视觉系统开发者"
+  bio: "Computer Application Engineer<br>视觉 AI · RAG · 智能体节点开发"
   location: "China"
   email: "yijium9@outlook.com"
   links:
@@ -84,8 +84,8 @@ defaults:
       read_time: true
       toc: true
       toc_sticky: true
-      comments: false
-      share: false
+      comments: true
+      share: true
       related: true
   - scope:
       path: "_pages"

@@ -1,0 +1,14 @@
+<script>
+/* Anti-flash: runs synchronously before first paint */
+(function () {
+  var t = localStorage.getItem('mm-theme');
+  var preferLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  var theme = t ? t : (preferLight ? 'light' : 'dark');
+  if (theme === 'light') document.documentElement.classList.add('light-theme');
+
+  var l = localStorage.getItem('mm-lang');
+  var sys = ((navigator.language || navigator.userLanguage) || 'zh').toLowerCase();
+  var lang = l ? l : (sys.startsWith('zh') ? 'zh' : 'en');
+  document.documentElement.setAttribute('data-lang', lang);
+}());
+</script>

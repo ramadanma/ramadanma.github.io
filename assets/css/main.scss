@@ -1,0 +1,324 @@
+---
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";
+
+// ─── 全局排版优化 ───────────────────────────────────────────
+
+.page__content {
+  line-height: 1.8;
+
+  p { margin-bottom: 1.2em; }
+
+  hr {
+    margin: 2em 0;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  h2 {
+    padding-left: 0.6em;
+    border-left: 3px solid #7fc3d8;
+    margin-top: 1.8em;
+  }
+
+  h3 {
+    margin-top: 1.5em;
+    margin-bottom: 0.2em;
+  }
+}
+
+// ─── 项目元信息行 ───────────────────────────────────────────
+
+.project-meta {
+  font-size: 0.82em;
+  opacity: 0.65;
+  margin-top: -0.4em !important;
+  margin-bottom: 0.6em !important;
+  letter-spacing: 0.02em;
+}
+
+// ─── 徽章间距 ───────────────────────────────────────────────
+
+.page__content p img[src*="shields.io"] {
+  display: inline-block;
+  margin: 0 3px 6px 0;
+  vertical-align: middle;
+}
+
+// ─── 作者侧边栏 ─────────────────────────────────────────────
+
+.author__bio { line-height: 1.6; }
+.author__urls a { font-size: 0.85em; }
+
+// ─── 文章列表卡片 ───────────────────────────────────────────
+
+.list__item .archive__item {
+  border-left: 2px solid rgba(127, 195, 216, 0.25);
+  padding-left: 1em;
+  transition: border-color 0.2s ease;
+  &:hover { border-color: #7fc3d8; }
+}
+
+// ─── 代码块 ─────────────────────────────────────────────────
+
+div.highlight {
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+// ─── 引用块 ─────────────────────────────────────────────────
+
+blockquote {
+  border-left: 3px solid rgba(127, 195, 216, 0.5);
+  background: rgba(127, 195, 216, 0.04);
+  padding: 0.6em 1em;
+  font-style: normal;
+  opacity: 0.9;
+}
+
+// ══════════════════════════════════════════════════════════════
+// 语言块显隐
+// ══════════════════════════════════════════════════════════════
+
+.lang-block { display: none !important; }
+
+:root[data-lang="zh"] .lang-block[data-lang="zh"],
+:root[data-lang="en"] .lang-block[data-lang="en"] {
+  display: block !important;
+}
+
+// ══════════════════════════════════════════════════════════════
+// 悬浮设置按钮
+// ══════════════════════════════════════════════════════════════
+
+#site-settings {
+  position: fixed;
+  bottom: 2rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.settings-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(45, 52, 65, 0.88);
+  color: #eaeaea;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+
+  &:hover {
+    background: rgba(70, 82, 105, 0.95);
+    transform: scale(1.1);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// 浅色主题覆盖（.light-theme 加在 <html> 上）
+// ══════════════════════════════════════════════════════════════
+
+$lbg:        #fafafa;
+$lbg2:       #f0f2f5;
+$ltext:      #1f2328;
+$lmuted:     #6e7781;
+$lborder:    #d0d7de;
+$llink:      #0969da;
+$llink-hov:  #0550ae;
+$lcode-bg:   #f6f8fa;
+$lhead-bg:   #ffffff;
+$lfoot-bg:   #f0f2f5;
+
+.light-theme {
+  background-color: $lbg;
+
+  body {
+    background-color: $lbg;
+    color: $ltext;
+  }
+
+  // ── 链接 ──
+  a {
+    color: $llink;
+    &:hover { color: $llink-hov; }
+  }
+
+  // ── 导航栏 ──
+  .masthead {
+    background-color: $lhead-bg;
+    border-bottom: 1px solid $lborder;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+
+  .greedy-nav {
+    background: $lhead-bg;
+
+    a { color: $ltext; }
+    a:hover { color: $llink; }
+    .visible-links a::before { background: $llink; }
+
+    .hidden-links {
+      background: $lhead-bg;
+      border: 1px solid $lborder;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      a { color: $ltext; border-bottom-color: $lborder; }
+    }
+
+    &__toggle { color: $ltext; }
+  }
+
+  .site-title  { color: $ltext !important; }
+  .site-subtitle { color: $lmuted !important; }
+
+  // ── 侧边栏作者信息 ──
+  .author__name  { color: $ltext; }
+  .author__bio   { color: $lmuted; }
+
+  .author__urls-wrapper button {
+    color: $ltext;
+    background: $lbg;
+    border: 1px solid $lborder;
+    &:hover { color: $llink; background: $lbg2; }
+  }
+
+  .author__urls {
+    background: $lhead-bg;
+    border: 1px solid $lborder;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    li a { color: $ltext; }
+    li a:hover { color: $llink; }
+  }
+
+  // ── 正文 ──
+  .page__content {
+    color: $ltext;
+
+    a { color: $llink; }
+    a:hover { color: $llink-hov; }
+
+    h1, h2, h3, h4, h5, h6 { color: $ltext; }
+
+    h2 {
+      border-left-color: $llink;
+    }
+
+    hr {
+      border-top-color: rgba(0, 0, 0, 0.1);
+    }
+
+    blockquote {
+      border-left-color: rgba($llink, 0.4);
+      background: rgba($llink, 0.04);
+      color: $lmuted;
+    }
+  }
+
+  .page__title   { color: $ltext; }
+  .page__meta    { color: $lmuted; a { color: $lmuted; } }
+
+  // ── 代码 ──
+  code {
+    background: $lcode-bg;
+    color: #c7254e;
+    border: 1px solid $lborder;
+  }
+
+  pre {
+    background: $lcode-bg !important;
+    border: 1px solid $lborder;
+    code { background: transparent; color: $ltext; border: none; }
+  }
+
+  div.highlight, .highlight {
+    background: $lcode-bg !important;
+    border: 1px solid $lborder;
+  }
+
+  // ── 标签 ──
+  .page__taxonomy-item {
+    background: $lcode-bg;
+    border-color: $lborder;
+    color: $lmuted;
+    &:hover { background: $llink; border-color: $llink; color: #fff; }
+  }
+
+  // ── 目录 TOC ──
+  .toc {
+    background: $lhead-bg;
+    border: 1px solid $lborder;
+
+    .nav__title { background: $lcode-bg; color: $ltext; }
+  }
+
+  .toc__menu a {
+    color: $lmuted;
+    border-bottom-color: $lborder;
+    &:hover { color: $llink; background: $lbg2; }
+  }
+
+  // ── 文章列表 ──
+  .archive__item-title a { color: $ltext; &:hover { color: $llink; } }
+  .archive__item-excerpt { color: $lmuted; }
+
+  .list__item .archive__item {
+    border-left-color: rgba($llink, 0.25);
+    &:hover { border-left-color: $llink; }
+  }
+
+  // ── 分页 ──
+  .pagination {
+    a, span { color: $ltext; border-color: $lborder; }
+    a:hover  { background: $lbg2; color: $llink; }
+    .current { background: $llink; color: #fff; border-color: $llink; }
+  }
+
+  // ── 表格 ──
+  table {
+    thead th { background: $lcode-bg; color: $ltext; border-color: $lborder; }
+    td        { border-color: $lborder; }
+    tr:nth-child(even) td { background: $lbg2; }
+  }
+
+  // ── 面包屑 ──
+  .breadcrumbs { color: $lmuted; a { color: $lmuted; } }
+
+  // ── 页脚 ──
+  .page__footer {
+    background: $lfoot-bg;
+    color: $lmuted;
+    border-top: 1px solid $lborder;
+    a { color: $lmuted; &:hover { color: $llink; } }
+    .page__footer-copyright { color: $lmuted; }
+  }
+
+  // ── 项目 meta ──
+  .project-meta { color: $lmuted; }
+
+  // ── 悬浮按钮（浅色版） ──
+  .settings-btn {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: $lborder;
+    color: $ltext;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+
+    &:hover {
+      background: $lbg2;
+      transform: scale(1.1);
+    }
+  }
+}
